@@ -4,6 +4,34 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>2027 Vision Board — The Room With the Door Open</title>
+  <meta name="description" content="The Room With the Door Open is an interactive 2027 vision board exploring Body, Mindset, Wealth, and Relationships. Made by ChatGPT (OpenAI) and OpenAI Codex with room zoom drawers, habit checklists, a 4-Wheel Balance Dial, phone wallpaper export, and custom Web Audio music." />
+  <meta name="generator" content="ChatGPT & OpenAI Codex" />
+  <meta name="author" content="Made by ChatGPT (OpenAI)" />
+  <meta name="keywords" content="2027 vision board, Made by ChatGPT, OpenAI, OpenAI Codex, Handshake AI Skills Studio, interactive vision board, Tat Tvam Asi" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="The Room With the Door Open · 2027 Vision Board" />
+  <meta property="og:description" content="An interactive 2027 vision board made by ChatGPT and OpenAI Codex: four rooms, one open courtyard, live balance dial, wallpaper exporter, and warm acoustic loop." />
+  <meta property="og:url" content="https://rajgupta25.github.io/the-room-with-the-door-open/" />
+  <meta property="og:image" content="https://rajgupta25.github.io/the-room-with-the-door-open/assets/courtyard.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Room With the Door Open · 2027 Vision Board" />
+  <meta name="twitter:description" content="Made by ChatGPT and OpenAI Codex for the Handshake AI Skills Studio × OpenAI 2027 Vision Board Challenge." />
+  <meta name="twitter:image" content="https://rajgupta25.github.io/the-room-with-the-door-open/assets/courtyard.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "name": "The Room With the Door Open (2027 Vision Board)",
+    "url": "https://rajgupta25.github.io/the-room-with-the-door-open/",
+    "creator": {
+      "@type": "SoftwareApplication",
+      "name": "ChatGPT",
+      "applicationCategory": "AI Assistant",
+      "provider": { "@type": "Organization", "name": "OpenAI" }
+    },
+    "description": "Interactive 2027 vision board built with ChatGPT and OpenAI Codex. ChatGPT helped plan, code, and refine the oak-framed collage layout, generate all five editorial room photographs, build the 4-Wheel Balance Dial and phone wallpaper exporter, and synthesize the seamless G major Web Audio soundtrack."
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -782,6 +810,43 @@
       }
     }
 
+    /* ==================== SUBTLE CHATGPT CREDIT PLAQUE ==================== */
+    .credit-badge {
+      position: fixed; right: 26px; bottom: 24px; z-index: 44;
+      background: rgba(255, 253, 248, 0.80); backdrop-filter: blur(8px);
+      border: 1px solid rgba(28, 24, 20, 0.14); border-radius: 999px;
+      padding: 6px 12px; cursor: pointer;
+      font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+      box-shadow: 0 4px 12px -4px rgba(42, 26, 12, 0.16);
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .credit-badge:hover {
+      background: #FFFDF8; color: var(--ink); border-color: rgba(198, 91, 55, 0.42);
+      transform: translateY(-1px);
+    }
+    .credit-list {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0 18px;
+    }
+    .credit-item {
+      background: #F5EFE6; border: 1px solid rgba(28, 24, 20, 0.10);
+      border-radius: 12px; padding: 14px 15px;
+    }
+    .credit-item strong {
+      display: block; font-size: 13px; color: var(--ink); margin-bottom: 5px;
+    }
+    .credit-item span {
+      font-size: 12.8px; line-height: 1.5; color: #3D352E;
+    }
+    .credit-note {
+      font-size: 12px; color: var(--muted); margin-top: 4px;
+      font-family: 'JetBrains Mono', monospace; letter-spacing: 0.03em;
+    }
+    @media(max-width:767px) {
+      .credit-badge { position: relative; right: auto; bottom: auto; display: block; margin: 14px auto 0; }
+      .credit-list { grid-template-columns: 1fr; }
+    }
+
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
   </style>
@@ -1038,9 +1103,37 @@ So I do not have BMW figured out yet. I am still rebuilding my shoulder, my grit
 I talk to my family every day already, so that part is covered.
 What I missed was letting everyone else in too: close college friends, teammates in a real office, people online seeing what I make, and a real love life.
 
-That is why the door on this house is open.</div><p style="margin-top:16px"><button class="modal-close" onclick="closePanel('storyPanel');openPanel('dialPanel')">Check your own balance</button></p></div></section>
+That is why the door on this house is open.</div><p style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><button class="modal-close" onclick="closePanel('storyPanel');openPanel('dialPanel')">Check your own balance</button><button class="modal-close" style="background:#F5EFE6;color:#211b16;border:1px solid rgba(28,24,20,0.16)" onclick="closePanel('storyPanel');openPanel('creditsPanel')">Made by ChatGPT · Credits</button></p></div></section>
     <section class="experience-panel" id="dialPanel" role="dialog" aria-modal="true" aria-labelledby="dialTitle"><div class="panel-card"><button class="panel-x" onclick="closePanel('dialPanel')" aria-label="Close balance dial">×</button><h2 id="dialTitle">How balanced is your year?</h2><p style="font-size:13.5px;color:#5D5247;margin:-4px 0 8px">Drag the four sliders to see where you are strong, where you are stretched thin, and export a phone wallpaper with your own 2027 chart.</p><div class="dial-main"><div><div class="dial-top"><div><div class="score-row">Balance <strong id="balScore">59</strong> / 100</div><div class="sliders" id="sliders"></div></div><svg class="wheel" viewBox="-40 -14 380 328" role="img" aria-label="Live four-part balance wheel"><circle cx="150" cy="150" r="102" fill="#faf5ed" stroke="#cbbba6" stroke-width="1.5"/><circle cx="150" cy="150" r="76" fill="none" stroke="#ded2c1" stroke-dasharray="3 4"/><circle cx="150" cy="150" r="51" fill="none" stroke="#ded2c1" stroke-dasharray="3 4"/><circle cx="150" cy="150" r="25" fill="none" stroke="#e5dbc9"/><path d="M150 48V252M48 150H252" stroke="#cbbba6"/><polygon id="wheelShape" points="150,100 200,150 150,200 100,150" fill="#c65b37" fill-opacity=".36" stroke="#963b1d" stroke-width="2.5"/><g id="wheelDots"></g><text x="150" y="28" text-anchor="middle" font-size="11.5" font-weight="600" font-family="JetBrains Mono, monospace" fill="#2B3746">BODY</text><text x="266" y="154" text-anchor="start" font-size="11.5" font-weight="600" font-family="JetBrains Mono, monospace" fill="#526B55">MINDSET</text><text x="150" y="282" text-anchor="middle" font-size="11.5" font-weight="600" font-family="JetBrains Mono, monospace" fill="#8A6434">WEALTH</text><text x="34" y="154" text-anchor="end" font-size="11.5" font-weight="600" font-family="JetBrains Mono, monospace" fill="#963B1D">PEOPLE</text></svg></div><div class="insight" id="insightBox"><span class="pair-tag" id="pairTag">Strongest vs Lowest</span><div id="insight"></div></div><div class="wallpaper-tools"><select id="focusRoom" aria-label="Wallpaper focus room"><option>Body</option><option>Mindset</option><option>Wealth</option><option>Relationships</option></select><input id="intention" maxlength="64" placeholder="Add a short line for your lock screen" aria-label="Optional wallpaper intention"><div class="theme-toggle"><button id="warmBtn" aria-pressed="true" onclick="setTheme('warm')">Warm Daylight</button><button id="nightBtn" aria-pressed="false" onclick="setTheme('night')">Obsidian Night</button></div><button onclick="downloadWallpaper()">Download Wallpaper (PNG)</button></div></div><div class="phone-preview-wrap"><div class="phone-frame"><canvas id="wpPreview" width="540" height="960" aria-label="Live phone wallpaper preview"></canvas><div class="phone-notch"></div></div><span class="preview-cap">Live Lock-Screen Preview</span></div></div></div></section>
-    <section class="experience-panel" id="switcherPanel" role="dialog" aria-modal="true" aria-labelledby="switchTitle"><div class="panel-card switcher"><button class="panel-x" onclick="closePanel('switcherPanel')" aria-label="Close quick switcher">×</button><h2 id="switchTitle">Jump to a room</h2><div class="switcher-list"><button onclick="closePanel('switcherPanel');openRoom(0)">01 · Body: Get my strength back</button><button onclick="closePanel('switcherPanel');openRoom(1)">02 · Mindset: Grittier, less hidden</button><button onclick="closePanel('switcherPanel');openRoom(2)">03 · Wealth: Build with real people</button><button onclick="closePanel('switcherPanel');openRoom(3)">04 · Relationship: Stop shutting people out</button><button onclick="closePanel('switcherPanel');openPanel('storyPanel')">Why the door is open (my story)</button><button onclick="closePanel('switcherPanel');openPanel('dialPanel')">Balance dial &amp; wallpaper</button></div></div></section>
+    <section class="experience-panel" id="switcherPanel" role="dialog" aria-modal="true" aria-labelledby="switchTitle"><div class="panel-card switcher"><button class="panel-x" onclick="closePanel('switcherPanel')" aria-label="Close quick switcher">×</button><h2 id="switchTitle">Jump to a room</h2><div class="switcher-list"><button onclick="closePanel('switcherPanel');openRoom(0)">01 · Body: Get my strength back</button><button onclick="closePanel('switcherPanel');openRoom(1)">02 · Mindset: Grittier, less hidden</button><button onclick="closePanel('switcherPanel');openRoom(2)">03 · Wealth: Build with real people</button><button onclick="closePanel('switcherPanel');openRoom(3)">04 · Relationship: Stop shutting people out</button><button onclick="closePanel('switcherPanel');openPanel('storyPanel')">Why the door is open (my story)</button><button onclick="closePanel('switcherPanel');openPanel('dialPanel')">Balance dial &amp; wallpaper</button><button onclick="closePanel('switcherPanel');openPanel('creditsPanel')">Made by ChatGPT (Credits)</button></div></div></section>
+    <section class="experience-panel" id="creditsPanel" role="dialog" aria-modal="true" aria-labelledby="creditsTitle">
+      <div class="panel-card">
+        <button class="panel-x" onclick="closePanel('creditsPanel')" aria-label="Close credits">×</button>
+        <h2 id="creditsTitle">Made by ChatGPT</h2>
+        <p style="font-size:14px;line-height:1.58;color:#3D352E;margin-bottom:6px">Full credit to ChatGPT and OpenAI Codex for turning my rough 2027 goals into this interactive website. Every visual piece, feature, and sound here was built with OpenAI tools.</p>
+        <div class="credit-list">
+          <div class="credit-item">
+            <strong>Site &amp; Interactions</strong>
+            <span>Built as a single self-contained HTML, CSS, and JavaScript page with OpenAI Codex and ChatGPT: oak-frame collage layout, room zoom drawers, subtle lighting, swaying botanicals, and local-storage checklists.</span>
+          </div>
+          <div class="credit-item">
+            <strong>Room Artwork &amp; Scenes</strong>
+            <span>All five editorial photographs inside the rooms (Body, Mindset, Wealth, Relationship, and the Tat Tvam Asi courtyard) were generated in ChatGPT to share one consistent warm tone.</span>
+          </div>
+          <div class="credit-item">
+            <strong>Balance Dial &amp; Wallpaper</strong>
+            <span>ChatGPT helped build the live radar chart, the pair-by-pair coaching feedback engine, the phone lock-screen preview, and the 1080×1920 PNG wallpaper exporter.</span>
+          </div>
+          <div class="credit-item">
+            <strong>Story &amp; Soundtrack</strong>
+            <span>Helped shape the room-by-room copy, organize the four-pillar flow, and synthesize the seamless 20-second G major acoustic loop in Web Audio with zero external audio files.</span>
+          </div>
+        </div>
+        <p class="credit-note">OpenAI · ChatGPT &amp; Codex · Handshake AI Skills Studio 2027 Vision Board Challenge</p>
+        <button class="modal-close" style="margin-top:16px" onclick="closePanel('creditsPanel')">Back to the board</button>
+      </div>
+    </section>
+    <button class="credit-badge" onclick="openPanel('creditsPanel')" aria-label="Made by ChatGPT credits and process">Made by ChatGPT</button>
   </div>
 
   <script>
@@ -1545,6 +1638,7 @@ That is why the door on this house is open.</div><p style="margin-top:16px"><but
     if (_qp.get('dial') === '1') openPanel('dialPanel');
     if (_qp.get('night') === '1') { openPanel('dialPanel'); setTheme('night'); }
     if (_qp.get('room') !== null) { const ri = Number(_qp.get('room')); if (!Number.isNaN(ri) && ri >= 0 && ri < ROOMS.length) openRoom(ri); }
+    if (_qp.get('credits') === '1') openPanel('creditsPanel');
   </script>
 </body>
 </html>
