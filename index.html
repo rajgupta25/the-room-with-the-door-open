@@ -1255,7 +1255,7 @@ That is why the door on this house is open.</div><p style="margin-top:16px"><but
 
     let actx = null, masterGain = null, loopSrc = null, loopBuffer = null;
     let soundOn = true, unlockBound = false;
-    const TARGET_GAIN = 0.31; // 50% of previous 0.62 level
+    const TARGET_GAIN = 0.093; // 70% reduction from 0.31
     const BPM = 96;
     const EIGHTH = 60 / BPM / 2; // 0.3125s -> 8 bars = 20.000s exact loop
     const NOTE_CACHE = {};
@@ -1469,7 +1469,7 @@ That is why the door on this house is open.</div><p style="margin-top:16px"><but
       osc.frequency.setValueAtTime(freq, now);
       osc.frequency.exponentialRampToValueAtTime(freq * 0.78, now + 0.055);
       g.gain.setValueAtTime(0.0001, now);
-      g.gain.linearRampToValueAtTime(0.025, now + 0.005);
+      g.gain.linearRampToValueAtTime(0.008, now + 0.005);
       g.gain.exponentialRampToValueAtTime(0.0001, now + 0.075);
       osc.connect(g).connect(actx.destination);
       osc.start(now); osc.stop(now + 0.08);
