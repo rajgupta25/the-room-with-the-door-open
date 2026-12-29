@@ -958,7 +958,7 @@
       <button onclick="openPanel('storyPanel')">The Story</button>
       <button onclick="openBmw()">What's BMW?</button>
       <button onclick="openPanel('dialPanel')">4-Wheel Dial</button>
-      <button id="soundBtn" class="is-on" onclick="toggleSound()" aria-pressed="true" title="Toggle warm instrumental music">♪ On</button>
+      <button id="soundBtn" onclick="toggleSound()" aria-pressed="false" title="Toggle warm instrumental music">♪ Sound</button>
     </div>
 
     <!-- Cinematic Room Drawer -->
@@ -1405,11 +1405,33 @@ That is why the door on this house is open.</div><p style="margin-top:16px"><but
       return { L, R, N };
     }
 
+    const UNLOCK_EVENTS = ['click', 'touchend', 'pointerup', 'keydown'];
+    let unlockHandler = null;
+
+    function isAudioPlaying() {
+      return !!(soundOn && actx && actx.state === 'running');
+    }
+
     function updateSoundBtn() {
       const btn = $('soundBtn');
-      btn.setAttribute('aria-pressed', String(soundOn));
-      btn.classList.toggle('is-on', soundOn);
-      btn.textContent = soundOn ? '♪ On' : '♪ Sound';
+      const active = isAudioPlaying();
+      btn.setAttribute('aria-pressed', String(active));
+      btn.classList.toggle('is-on', active);
+      btn.textContent = active ? '♪ On' : '♪ Sound';
+    }
+
+    function fadeMaster(target, tc = 0.22) {
+      if (!actx || !masterGain) return;
+      const now = actx.currentTime;
+      masterGain.gain.cancelScheduledValues(now);
+      masterGain.gain.setTargetAtTime(target, now, tc);
+    }
+
+    function detachAutoUnlock() {
+      if (!unlockHandler) return;
+      UNLOCK_EVENTS.forEach(ev => window.removeEventListener(ev, unlockHandler, true));
+      unlockHandler = null;
+      unlockBound = false;
     }
 
     function initAudio() {
@@ -1431,33 +1453,65 @@ That is why the door on this house is open.</div><p style="margin-top:16px"><but
       loopSrc.loop = true;
       loopSrc.connect(masterGain);
       loopSrc.start(0);
+
+      actx.onstatechange = () => {
+        if (actx.state === 'running' && soundOn) {
+          fadeMaster(TARGET_GAIN, 0.28);
+          detachAutoUnlock();
+        }
+        updateSoundBtn();
+      };
       return true;
+    }
+
+    function tryResume() {
+      if (!actx && !initAudio()) return;
+      const afterRunning = () => {
+        if (soundOn && actx.state === 'running') {
+          fadeMaster(TARGET_GAIN, 0.24);
+          detachAutoUnlock();
+        }
+        updateSoundBtn();
+      };
+      if (actx.state === 'running') {
+        afterRunning();
+        return;
+      }
+      try {
+        const res = actx.resume();
+        if (res && typeof res.then === 'function') res.then(afterRunning).catch(() => updateSoundBtn());
+        else afterRunning();
+      } catch (_) {
+        updateSoundBtn();
+      }
     }
 
     function bindAutoUnlock() {
       if (unlockBound) return;
       unlockBound = true;
-      const unlock = (e) => {
-        if (e && e.target && e.target.id === 'soundBtn') return;
+      unlockHandler = (e) => {
+        if (e && e.target && e.target.closest && e.target.closest('#soundBtn')) return;
         if (!soundOn) return;
-        if (!actx && !initAudio()) return;
-        if (actx.state === 'suspended') actx.resume();
-        const now = actx.currentTime;
-        masterGain.gain.cancelScheduledValues(now);
-        masterGain.gain.setTargetAtTime(TARGET_GAIN, now, 0.25);
-        ['pointerdown', 'keydown', 'touchstart'].forEach(ev => window.removeEventListener(ev, unlock, true));
+        tryResume();
       };
-      ['pointerdown', 'keydown', 'touchstart'].forEach(ev => window.addEventListener(ev, unlock, { capture: true, passive: true }));
+      UNLOCK_EVENTS.forEach(ev => window.addEventListener(ev, unlockHandler, { capture: true, passive: true }));
     }
 
     function toggleSound() {
       if (!actx && !initAudio()) return;
+      // If autoplay was blocked, the very first click starts sound instead of muting it
+      if (soundOn && actx.state !== 'running') {
+        tryResume();
+        return;
+      }
       soundOn = !soundOn;
+      if (soundOn) {
+        tryResume();
+      } else {
+        detachAutoUnlock();
+        fadeMaster(0.0001, 0.15);
+      }
       updateSoundBtn();
-      if (soundOn && actx.state === 'suspended') actx.resume();
-      const now = actx.currentTime;
-      masterGain.gain.cancelScheduledValues(now);
-      masterGain.gain.setTargetAtTime(soundOn ? TARGET_GAIN : 0.0001, now, soundOn ? 0.18 : 0.15);
     }
 
     function playSoftTap(freq = 392) {
@@ -1477,22 +1531,11 @@ That is why the door on this house is open.</div><p style="margin-top:16px"><but
     const _origOpenRoom = openRoom;
     openRoom = function(i) { playSoftTap(392); _origOpenRoom(i); };
 
-    // Default sound ON at 50% volume on load (auto-resumes on first tap if browser blocks autoplay)
+    // Try autoplay on load; if blocked by browser, fade in on the very first click/tap/key anywhere
     updateSoundBtn();
     bindAutoUnlock();
     try {
-      if (initAudio()) {
-        const res = actx.resume && actx.resume();
-        if (actx.state === 'running') {
-          masterGain.gain.setTargetAtTime(TARGET_GAIN, actx.currentTime, 0.35);
-        } else if (res && res.then) {
-          res.then(() => {
-            if (soundOn && actx.state === 'running') {
-              masterGain.gain.setTargetAtTime(TARGET_GAIN, actx.currentTime, 0.35);
-            }
-          }).catch(() => {});
-        }
-      }
+      if (initAudio()) tryResume();
     } catch (_) {}
 
     document.querySelectorAll('img').forEach(img => {
